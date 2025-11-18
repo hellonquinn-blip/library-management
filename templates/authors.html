@@ -1,46 +1,93 @@
-<!-- 这是 authors.html 的范本，其他两个类似 -->
 {% extends 'layout.html' %}
-
-{% block title %}作者管理{% endblock %}
+{% block title %}作者管理 · 数字藏书平台{% endblock %}
 
 {% block content %}
     <div class="management-page">
-        <div class="form-container">
-            <h3>添加新作者</h3>
+        <!-- 左侧：添加作者 -->
+        <div class="glass-card">
+            <h3 class="card-title">
+                <i class="bi bi-person-plus-fill"></i>添加新作者
+            </h3>
             <form method="post">
                 <div class="form-group">
-                    <label for="name">姓名:</label>
-                    <input type="text" id="name" name="name" required>
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" class="form-control" required placeholder="例如：J.K.罗琳">
                 </div>
                 <div class="form-group">
-                    <label for="biography">简介:</label>
-                    <textarea id="biography" name="biography" rows="3"></textarea>
+                    <label for="biography">简介（可选）</label>
+                    <textarea id="biography" name="biography" class="form-control" rows="5" 
+                            placeholder="作者国籍、生平等简要信息"></textarea>
                 </div>
-                <button type="submit" class="button">添加</button>
+                <button type="submit" class="btn-neon">
+                    <i class="bi bi-lightning-charge-fill me-2"></i>立即添加
+                </button>
             </form>
         </div>
-        <div class="list-container">
-            <h3>已有作者列表</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>姓名</th>
-                        <th>简介</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in items %}
-                    <tr>
-                        <td>{{ item.id }}</td>
-                        <td>{{ item.name }}</td>
-                        <td>{{ item.biography }}</td>
-                    </tr>
-                    {% else %}
-                    <tr><td colspan="3">暂无数据。</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+
+        <!-- 右侧：作者列表 -->
+        <div class="glass-card">
+            <h3 class="card-title">
+                <i class="bi bi-people-fill"></i>作者列表
+                <span style="font-size:1rem;opacity:0.8;margin-left:8px;">({{ items|length }} 位)</span>
+            </h3>
+
+            <!-- 实时搜索 -->
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" class="form-control" placeholder="搜索作者姓名..." onkeyup="filterTable(this)">
+            </div>
+
+            {% if items %}
+            <div class="table-container">
+                <table id="authorTable">
+                    <thead>
+                        <tr>
+                            <th width="80">ID</th>
+                            <th>姓名</th>
+                            <th>简介</th>
+                            <th width="120">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>#{{ loop.index }}</td>
+                            <td><strong>{{ item.name }}</strong></td>
+                            <td style="max-width:400px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                                {{ item.biography or '暂无简介' }}
+                            </td>
+                            <td>
+                                <button class="action-btn btn-edit" title="编辑">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="action-btn btn-delete" title="删除">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="bi bi-person-x display-1"></i>
+                <h4>暂无作者</h4>
+                <p>赶快添加第一位作者，开始构建你的数字书库吧！</p>
+            </div>
+            {% endif %}
         </div>
     </div>
+
+    <script>
+// 简单实时搜索（前端过滤）
+function filterTable(input) {
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll('#authorTable tbody tr');
+    rows.forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        row.style.display = name.includes(filter) ? '' : 'none';
+    });
+}
+</script>
 {% endblock %}

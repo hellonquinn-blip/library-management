@@ -1,45 +1,105 @@
 {% extends 'layout.html' %}
-
-{% block title %}出版社管理{% endblock %}
+{% block title %}出版社管理 · 数字藏书平台{% endblock %}
 
 {% block content %}
-    <div class="management-page">
-        <div class="form-container">
-            <h3>添加新出版社</h3>
-            <form method="post">
-                <div class="form-group">
-                    <label for="name">名称:</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="address">地址:</label>
-                    <input type="text" id="address" name="address">
-                </div>
-                <button type="submit" class="button">添加</button>
-            </form>
+<div class="management-page">
+
+    <!-- 左侧：添加出版社 -->
+    <div class="glass-card">
+        <h3 class="card-title">
+            <i class="bi bi-building-fill"></i>添加新出版社
+        </h3>
+        <form method="post">
+            <div class="form-group">
+                <label for="name">出版社名称</label>
+                <input type="text" id="name" name="name" class="form-control" required placeholder="例如：人民文学出版社">
+            </div>
+            <div class="form-group">
+                <label for="address">地址（可选）</label>
+                <input type="text" id="address" name="address" class="form-control" placeholder="例如：北京市朝阳区">
+            </div>
+            <div class="form-group">
+                <label for="website">官网（可选）</label>
+                <input type="url" id="website" name="website" class="form-control" placeholder="https://www.example.com">
+            </div>
+            <button type="submit" class="btn-neon">
+                <i class="bi bi-lightning-charge-fill me-2"></i>立即添加
+            </button>
+        </form>
+    </div>
+
+    <!-- 右侧：出版社列表 -->
+    <div class="glass-card">
+        <h3 class="card-title">
+            <i class="bi bi-buildings-fill"></i>出版社列表
+            <span style="font-size:1rem;opacity:0.8;margin-left:8px;">({{ items|length }} 家)</span>
+        </h3>
+
+        <!-- 实时搜索 -->
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" class="form-control" placeholder="搜索出版社名称..." onkeyup="filterTable(this)">
         </div>
-        <div class="list-container">
-            <h3>已有出版社列表</h3>
-            <table>
+
+        {% if items %}
+        <div class="table-container">
+            <table id="publisherTable">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>名称</th>
+                        <th width="80">ID</th>
+                        <th>出版社名称</th>
                         <th>地址</th>
+                        <th>官网</th>
+                        <th width="120">操作</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for item in items %}
                     <tr>
-                        <td>{{ item.id }}</td>
-                        <td>{{ item.name }}</td>
-                        <td>{{ item.address }}</td>
+                        <td>#{{ loop.index }}</td>
+                        <td><strong>{{ item.name }}</strong></td>
+                        <td>{{ item.address or '未填写' }}</td>
+                        <td>
+                            {% if item.website %}
+                                <a href="{{ item.website }}" target="_blank" style="color:#86efac;">
+                                    <i class="bi bi-box-arrow-up-right"></i> 访问
+                                </a>
+                            {% else %}
+                                <span style="color:#64748b;">未提供</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button class="action-btn btn-edit" title="编辑">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button class="action-btn btn-delete" title="删除">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
                     </tr>
-                    {% else %}
-                    <tr><td colspan="3">暂无数据。</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-building-x display-1"></i>
+            <h4>暂无出版社</h4>
+            <p>添加第一家出版社，让你的图书拥有归属</p>
+        </div>
+        {% endif %}
     </div>
+</div>
+
+<script>
+// 实时搜索（出版社名称）
+function filterTable(input) {
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll('#publisherTable tbody tr');
+    rows.forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        row.style.display = name.includes(filter) ? '' : 'none';
+    });
+}
+</script>
 {% endblock %}

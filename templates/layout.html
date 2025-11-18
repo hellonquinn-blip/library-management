@@ -1,36 +1,64 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}个人图书管理系统{% endblock %}</title>
+    <title>{% block title %}图书管理系统{% endblock %}</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- 全局科技感样式（所有页面共享） -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- 允许子页面插入额外 CSS（如首页粒子背景） -->
+    {% block extra_head %}{% endblock %}
 </head>
 <body>
-    <nav>
-        <a href="{{ url_for('index') }}" class="brand">图书管理系统</a>
-        <ul>
-            <li><a href="{{ url_for('list_books') }}">图书管理</a></li>
-            <li><a href="{{ url_for('manage_author') }}">作者管理</a></li>
-            <li><a href="{{ url_for('manage_publisher') }}">出版社管理</a></li>
-            <li><a href="{{ url_for('manage_app_user') }}">用户管理</a></li>
-            <li><a href="{{ url_for('list_records') }}">借阅记录</a></li>
-        </ul>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="bi bi-book-half"></i> 图书管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('list_books') }}">图书管理</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('manage_author') }}">作者管理</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('manage_publisher') }}">出版社管理</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('manage_app_user') }}">用户管理</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('list_records') }}">借阅记录</a></li>
+                </ul>
+            </div>
+        </div>
     </nav>
-    <main>
+
+    <!-- Flash 消息 -->
+    <main class="container mt-4">
         {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-        <div class="flash-messages">
             {% for category, message in messages %}
-            <div class="flash {{ category }}">{{ message }}</div>
+            <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
             {% endfor %}
-        </div>
         {% endif %}
         {% endwith %}
+
         {% block content %}{% endblock %}
     </main>
-    <footer>
-        <p>数据库课程设计 &copy; 2025</p>
+
+    <!-- 页脚 -->
+    <footer class="text-center text-muted py-4 mt-5 bg-dark">
+        <p class="mb-0">崔敬然 - 23336055 - 数据库课程项目@2025</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

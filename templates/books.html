@@ -3,44 +3,62 @@
 {% block title %}图书列表{% endblock %}
 
 {% block content %}
-    <h2>图书列表</h2>
-    <div class="toolbar">
-        <a href="{{ url_for('new_book') }}" class="button">添加新书</a>
-        <form action="{{ url_for('list_books') }}" method="get" class="search-form">
-            <input type="text" name="search" placeholder="按书名或作者搜索..." value="{{ search_query or '' }}">
-            <button type="submit">搜索</button>
-        </form>
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+            <i class="bi bi-collection-fill"></i> 图书列表
+        </h2>
+        <a href="{{ url_for('new_book') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> 添加新书
+        </a>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <th>书名</th>
-                <th>ISBN</th>
-                <th>作者</th>
-                <th>出版社</th>
-                <th>库存</th>
-                <th>操作</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for book in books %}
-            <tr>
-                <td>{{ book.title }}</td>
-                <td>{{ book.isbn }}</td>
-                <td>{{ book.author_name or 'N/A' }}</td>
-                <td>{{ book.publisher_name or 'N/A' }}</td>
-                <td>{{ book.stock }}</td>
-                <td>
-                    <form action="{{ url_for('delete_book', id=book.id) }}" method="post" style="display:inline;" onsubmit="return confirm('确定要删除这本书吗？');">
-                        <button type="submit" class="danger">删除</button>
-                    </form>
-                </td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="6">没有找到任何图书。</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+    <form action="{{ url_for('list_books') }}" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="search" class="form-control" placeholder="按书名或作者搜索..." value="{{ search_query or '' }}">
+            <button class="btn btn-outline-primary" type="submit">
+                <i class="bi bi-search"></i> 搜索
+            </button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr class="text-uppercase">
+                    <th scope="col">书名</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">作者</th>
+                    <th scope="col">出版社</th>
+                    <th scope="col" class="text-center">库存</th>
+                    <th scope="col" class="text-end">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td><span class="text-muted">{{ book.isbn }}</span></td>
+                    <td>{{ book.author_name or 'N/A' }}</td>
+                    <td>{{ book.publisher_name or 'N/A' }}</td>
+                    <td class="text-center"><span class="badge bg-primary rounded-pill">{{ book.stock }}</span></td>
+                    <td class="text-end">
+                        <form action="{{ url_for('delete_book', id=book.id) }}" method="post" onsubmit="return confirm('确定要删除这本书吗？');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash3-fill"></i> 删除
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <p class="lead">没有找到任何图书。</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

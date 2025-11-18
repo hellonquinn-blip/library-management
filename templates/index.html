@@ -1,14 +1,40 @@
 {% extends 'layout.html' %}
 
-{% block title %}首页{% endblock %}
+{% block title %}图书管理系统 - 专业级数字藏书解决方案{% endblock %}
 
 {% block content %}
-    <div class="welcome">
-        <h1>欢迎使用个人图书管理系统</h1>
-        <p>请通过上方导航栏开始管理你的图书。</p>
-        <div class="quick-actions">
-            <a href="{{ url_for('list_books') }}" class="button">查看所有图书</a>
-            <a href="{{ url_for('new_book') }}" class="button">添加一本新书</a>
+<div class="container my-5">
+    <div class="hero-section text-center text-white bg-gradient shadow-lg rounded-4 p-5 p-md-7">
+        <h1 class="display-3 fw-bold mb-4 lh-base">
+            专业级数字藏书<br class="d-none d-lg-block">管理平台
+        </h1>
+        <p class="lead fs-3 mb-4 opacity-95 fw-medium">
+            高效·智能·极致优雅
+        </p>
+        <p class="fs-5 mb-5 opacity-85 max-w-2xl mx-auto">
+            为学者、藏书家与机构量身打造的下一代图书管理系统<br>
+            支持海量元数据、智能标签、借阅追踪与多端同步
+        </p>
+
+        <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center mt-5">
+            <a class="btn btn-light btn-lg px-6 py-3 shadow-sm fw-500 d-inline-flex align-items-center justify-content-center gap-3" 
+               href="{{ url_for('list_books') }}">
+                <i class="bi bi-collection-fill fs-4"></i>
+                进入我的书库
+            </a>
+            <a class="btn btn-outline-light btn-lg px-6 py-3 fw-500 d-inline-flex align-items-center justify-content-center gap-3" 
+               href="{{ url_for('new_book') }}">
+                <i class="bi bi-plus-circle-fill fs-4"></i>
+                添加新书
+            </a>
+        </div>
+
+        <!-- 可选：增加信任感小标签 -->
+        <div class="mt-8 opacity-70 small">
+            <span class="badge bg-primary bg-opacity-20 text-white px-3 py-2 me-2">支持 ISBN 自动抓取</span>
+            <span class="badge bg-primary bg-opacity-20 text-white px-3 py-2 me-2">Calibre 元数据兼容</span>
+            <span class="badge bg-primary bg-opacity-20 text-white px-3 py-2">本地优先 · 完全隐私</span>
         </div>
     </div>
+</div>
 {% endblock %}

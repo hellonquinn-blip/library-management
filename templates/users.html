@@ -1,45 +1,103 @@
 {% extends 'layout.html' %}
+{% block title %}用户管理 · 数字藏书平台{% endblock %}
 
-{% block title %}用户管理{% endblock %}
 
 {% block content %}
-    <div class="management-page">
-        <div class="form-container">
-            <h3>添加新用户</h3>
-            <form method="post">
-                <div class="form-group">
-                    <label for="name">姓名:</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">电话:</label>
-                    <input type="text" id="phone" name="phone">
-                </div>
-                <button type="submit" class="button">添加</button>
-            </form>
+<div class="management-page">
+
+    <!-- 左侧：添加新用户 -->
+    <div class="glass-card">
+        <h3 class="card-title">
+            <i class="bi bi-person-plus-fill"></i>添加新用户
+        </h3>
+        <form method="post">
+            <div class="form-group">
+                <label for="name">姓名</label>
+                <input type="text" id="name" name="name" class="form-control" required placeholder="例如：张伟">
+            </div>
+            <div class="form-group">
+                <label for="email">邮箱</label>
+                <input type="email" id="email" name="email" class="form-control" required placeholder="example@domain.com">
+            </div>
+            <div class="form-group">
+                <label for="phone">联系电话（可选）</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="138xxxxxxx">
+            </div>
+            <button type="submit" class="btn-neon">
+                <i class="bi bi-lightning-charge-fill me-2"></i>立即添加
+            </button>
+        </form>
+    </div>
+
+    <!-- 右侧：用户列表 -->
+    <div class="glass-card">
+        <h3 class="card-title">
+            <i class="bi bi-person-hearts"></i>用户列表
+            <span style="font-size:1rem;opacity:0.8;margin-left:8px;">({{ items|length }} 位)</span>
+        </h3>
+
+        <!-- 实时搜索 -->
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" class="form-control" placeholder="搜索姓名或邮箱..." onkeyup="filterTable(this)">
         </div>
-        <div class="list-container">
-            <h3>已有用户列表</h3>
-            <table>
+
+        {% if items %}
+        <div class="table-container">
+            <table id="userTable">
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <th width="80">ID</th>
                         <th>姓名</th>
-                        <th>电话</th>
+                        <th>邮箱</th>
+                        <th>联系电话</th>
+                        <th width="120">操作</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for item in items %}
                     <tr>
-                        <td>{{ item.id }}</td>
-                        <td>{{ item.name }}</td>
-                        <td>{{ item.phone }}</td>
+                        <td>#{{ loop.index }}</td>
+                        <td><strong>{{ item.name }}</strong></td>
+                        <td>
+                            <a href="mailto:{{ item.email }}" style="color:#86efac;">
+                                <i class="bi bi-envelope me-1"></i>{{ item.email }}
+                            </a>
+                        </td>
+                        <td>{{ item.phone or '未填写' }}</td>
+                        <td>
+                            <button class="action-btn btn-edit" title="编辑">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button class="action-btn btn-delete" title="删除">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
                     </tr>
-                    {% else %}
-                    <tr><td colspan="3">暂无数据。</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-person-x display-1"></i>
+            <h4>暂无用户</h4>
+            <p>添加第一个用户，开始记录借阅与归还</p>
+        </div>
+        {% endif %}
     </div>
+</div>
+
+<script>
+// 实时搜索（支持姓名和邮箱）
+function filterTable(input) {
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll('#userTable tbody tr');
+    rows.forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        const email = row.cells[2].textContent.toLowerCase();
+        row.style.display = (name.includes(filter) || email.includes(filter)) ? '' : 'none';
+    });
+}
+</script>
 {% endblock %}
