@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ '添加' if action == 'new' else '编辑' }}图书{% endblock %}
+
+{% block content %}
+    <h2>{{ '添加' if action == 'new' else '编辑' }}新书</h2>
+    <form method="post">
+        <div class="form-group">
+            <label for="title">书名:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="isbn">ISBN:</label>
+            <input type="text" id="isbn" name="isbn" required>
+        </div>
+        <div class="form-group">
+            <label for="stock">库存:</label>
+            <input type="number" id="stock" name="stock" value="1" required>
+        </div>
+        <div class="form-group">
+            <label for="author_id">作者:</label>
+            <select id="author_id" name="author_id">
+                <option value="">-- 请选择作者 --</option>
+                {% for author in authors %}
+                <option value="{{ author.id }}">{{ author.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="publisher_id">出版社:</label>
+            <select id="publisher_id" name="publisher_id">
+                <option value="">-- 请选择出版社 --</option>
+                {% for publisher in publishers %}
+                <option value="{{ publisher.id }}">{{ publisher.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="button">保存</button>
+    </form>
+{% endblock %}

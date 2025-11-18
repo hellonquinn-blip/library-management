@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}出版社管理{% endblock %}
+
+{% block content %}
+    <div class="management-page">
+        <div class="form-container">
+            <h3>添加新出版社</h3>
+            <form method="post">
+                <div class="form-group">
+                    <label for="name">名称:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">地址:</label>
+                    <input type="text" id="address" name="address">
+                </div>
+                <button type="submit" class="button">添加</button>
+            </form>
+        </div>
+        <div class="list-container">
+            <h3>已有出版社列表</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>名称</th>
+                        <th>地址</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.address }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3">暂无数据。</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

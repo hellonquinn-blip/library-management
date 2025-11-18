@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block title %}首页{% endblock %}
+
+{% block content %}
+    <div class="welcome">
+        <h1>欢迎使用个人图书管理系统</h1>
+        <p>请通过上方导航栏开始管理你的图书。</p>
+        <div class="quick-actions">
+            <a href="{{ url_for('list_books') }}" class="button">查看所有图书</a>
+            <a href="{{ url_for('new_book') }}" class="button">添加一本新书</a>
+        </div>
+    </div>
+{% endblock %}

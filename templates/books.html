@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+
+{% block title %}图书列表{% endblock %}
+
+{% block content %}
+    <h2>图书列表</h2>
+    <div class="toolbar">
+        <a href="{{ url_for('new_book') }}" class="button">添加新书</a>
+        <form action="{{ url_for('list_books') }}" method="get" class="search-form">
+            <input type="text" name="search" placeholder="按书名或作者搜索..." value="{{ search_query or '' }}">
+            <button type="submit">搜索</button>
+        </form>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>书名</th>
+                <th>ISBN</th>
+                <th>作者</th>
+                <th>出版社</th>
+                <th>库存</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.isbn }}</td>
+                <td>{{ book.author_name or 'N/A' }}</td>
+                <td>{{ book.publisher_name or 'N/A' }}</td>
+                <td>{{ book.stock }}</td>
+                <td>
+                    <form action="{{ url_for('delete_book', id=book.id) }}" method="post" style="display:inline;" onsubmit="return confirm('确定要删除这本书吗？');">
+                        <button type="submit" class="danger">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">没有找到任何图书。</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

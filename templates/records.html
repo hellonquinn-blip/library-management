@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+
+{% block title %}借阅记录{% endblock %}
+
+{% block content %}
+    <h2>借阅记录</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>书名</th>
+                <th>借阅人</th>
+                <th>借出日期</th>
+                <th>归还日期</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.title }}</td>
+                <td>{{ record.name }}</td>
+                <td>{{ record.borrow_date }}</td>
+                <td>{{ record.return_date or '' }}</td>
+                <td>
+                    {% if record.return_date %}
+                    <span class="status-returned">已归还</span>
+                    {% else %}
+                    <span class="status-borrowed">未归还</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not record.return_date %}
+                    <form action="{{ url_for('return_book', record_id=record.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="button">归还</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">没有任何借阅记录。</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

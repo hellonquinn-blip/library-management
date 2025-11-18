@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}个人图书管理系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}" class="brand">图书管理系统</a>
+        <ul>
+            <li><a href="{{ url_for('list_books') }}">图书管理</a></li>
+            <li><a href="{{ url_for('manage_author') }}">作者管理</a></li>
+            <li><a href="{{ url_for('manage_publisher') }}">出版社管理</a></li>
+            <li><a href="{{ url_for('manage_app_user') }}">用户管理</a></li>
+            <li><a href="{{ url_for('list_records') }}">借阅记录</a></li>
+        </ul>
+    </nav>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>数据库课程设计 &copy; 2025</p>
+    </footer>
+</body>
+</html>
